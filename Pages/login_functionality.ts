@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, expect, Locator } from '@playwright/test';
 
 export class LoginPage {
   readonly usernameTxt: Locator;
@@ -22,6 +22,16 @@ export class LoginPage {
     this.errorCloseButton = page.locator('[data-test="error-button"]');
     this.menuButton = page.getByRole('button', { name: 'Open Menu' });
     this.logoutLink = page.getByRole('button', { name: 'Logout' });
+  }
+
+  async visciblity(){
+    await expect(this.logo).toBeVisible();
+    await expect(this.usernameTxt).toBeVisible();
+    await expect(this.usernameTxt).toBeEnabled();
+    await expect(this.passwordTxt).toBeVisible();
+    await expect(this.passwordTxt).toBeEnabled();
+    await expect(this.loginBtn).toBeVisible();
+    await expect(this.loginBtn).toBeEnabled();
   }
 
   async goto() {

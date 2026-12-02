@@ -29,7 +29,7 @@ export class ProductsMenuPage {
       '[data-test="dynamic-catalog-submenu"]'
     );
     this.dynamicCatalogSubmenuOptions =
-      this.dynamicCatalogSubmenu.locator('a, button');
+      this.dynamicCatalogSubmenu.locator('a[role="button"]');
   }
 
   async openMenu() {

@@ -10,13 +10,7 @@ test.describe('Login functionality', () => {
     });
 
     test('Test_001', async () => {
-        await expect(loginPage.logo).toBeVisible();
-        await expect(loginPage.usernameTxt).toBeVisible();
-        await expect(loginPage.usernameTxt).toBeEnabled();
-        await expect(loginPage.passwordTxt).toBeVisible();
-        await expect(loginPage.passwordTxt).toBeEnabled();
-        await expect(loginPage.loginBtn).toBeVisible();
-        await expect(loginPage.loginBtn).toBeEnabled();
+        await loginPage.visciblity();
     });
 
     test('Test_002', async () => {
